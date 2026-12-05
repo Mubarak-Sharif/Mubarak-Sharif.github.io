@@ -7,7 +7,7 @@
         --line-soft:rgba(148,170,205,.09);
         --text:#edf2fa;
         --muted:#9dacc4;
-        --faint:#6d7d99;
+        --faint:#8a9cb9;
         --accent:#f07f2e;
         --accent-ink:#1c1005;
         --gold:#ffc233;
@@ -64,10 +64,11 @@
       .nav-links{ display:flex; align-items:center; gap:4px; }
       .nav-links a{
         text-decoration:none; color:var(--muted); font-weight:600; font-size:.94rem;
-        padding:10px 14px; border-radius:10px; min-height:40px; display:inline-flex; align-items:center;
+        padding:10px 14px; border-radius:10px; min-height:44px; display:inline-flex; align-items:center;
         transition:color .2s, background .2s;
       }
       .nav-links a:hover{ color:var(--text); background:rgba(148,170,205,.08); }
+      .nav-links a.active{ color:var(--accent); background:rgba(240,127,46,.1); }
       .nav-links a.nav-cta{
         background:var(--text); color:#0a0f1c; margin-left:8px; gap:8px;
       }
@@ -138,6 +139,10 @@
       .btn-ghost{ border:1px solid var(--line); color:var(--text); background:rgba(16,26,47,.5); }
       .btn-ghost:hover{ border-color:rgba(148,170,205,.45); background:rgba(21,34,56,.7); }
       .btn svg{ width:17px; height:17px; }
+
+      /* Glow border buttons: the shared glow styles live near the end of
+         this stylesheet (just before the Reveal section) so they win over
+         the per-section button colours defined in between. */
 
       /* Hero portrait: plain cutout, no panel or backdrop behind it */
       .photo-card{ margin:0; justify-self:end; align-self:start; width:min(322px,100%); }
@@ -255,6 +260,35 @@
       }
       .chip:hover{ border-color:var(--accent); transform:translateY(-1px); }
 
+      /* Skills marquee: a slow, quiet strip of skill names above the cards.
+         The track holds two identical runs and slides by exactly half its
+         width, so the loop is seamless. No separators between names, only
+         generous empty space. Edge fade melts the strip into the section
+         background; hovering pauses the scroll. */
+      .skills-marquee{
+        overflow:hidden;
+        margin:0 0 34px;
+        padding:6px 0;
+        -webkit-mask:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+                mask:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+      }
+      .marquee-track{
+        display:flex; width:max-content;
+        animation:skills-scroll 55s linear infinite;
+      }
+      .skills-marquee:hover .marquee-track{ animation-play-state:paused; }
+      .marquee-run{ display:flex; flex:none; }
+      .marquee-run span{
+        font-family:var(--mono);
+        font-size:.95rem; font-weight:500; letter-spacing:.05em;
+        color:var(--muted); white-space:nowrap;
+        padding-right:4.5rem;
+      }
+      @keyframes skills-scroll{
+        from{ transform:translateX(0); }
+        to{ transform:translateX(-50%); }
+      }
+
       /* ---------- Projects ---------- */
       .projects-grid{ display:grid; grid-template-columns:1fr 1fr; gap:22px; }
       .project{
@@ -287,10 +321,20 @@
       .viz-bar .n{ margin-left:auto; font-family:var(--mono); font-size:.74rem; font-weight:600; color:var(--faint); }
       .viz-body{ flex:1; display:grid; place-items:center; padding:16px 20px 22px; }
       .viz-body svg{ width:82%; max-width:340px; height:auto; }
+      .viz-body:has(img){ padding:14px 16px 18px; }
+      .viz-body img{
+        width:100%; height:auto;
+        border-radius:10px; border:1px solid rgba(148,170,205,.22);
+        box-shadow:0 14px 30px -14px rgba(0,0,0,.55);
+        cursor:zoom-in;
+        transition:transform .45s ease;
+      }
+      .project:hover .viz-body img{ transform:scale(1.045); }
       .viz-1{ background:radial-gradient(420px 200px at 20% 0%, rgba(240,127,46,.16), transparent 70%), #0d1730; }
       .viz-2{ background:radial-gradient(420px 200px at 80% 0%, rgba(46,196,182,.14), transparent 70%), #0c1a24; }
       .viz-3{ background:radial-gradient(420px 200px at 20% 0%, rgba(255,194,51,.13), transparent 70%), #171a0e; }
       .viz-4{ background:radial-gradient(420px 200px at 80% 0%, rgba(76,195,255,.13), transparent 70%), #0d1a2b; }
+      .viz-5{ background:radial-gradient(420px 200px at 80% 0%, rgba(240,127,46,.12), transparent 70%), #160f0a; }
       .project .body{ padding:26px 26px 24px; display:flex; flex-direction:column; flex:1; }
       .project.featured{ grid-column:1 / -1; display:grid; grid-template-columns:1.02fr 1fr; }
       .project.featured .viz{ border-bottom:none; border-right:1px solid var(--line-soft); }
@@ -319,7 +363,7 @@
       .project .links a{
         display:inline-flex; align-items:center; gap:8px;
         text-decoration:none; font-weight:700; font-size:.9rem;
-        border:1px solid var(--line); border-radius:10px; padding:10px 16px; min-height:42px;
+        border:1px solid var(--line); border-radius:10px; padding:10px 16px; min-height:44px;
         transition:border-color .2s, background .2s, color .2s;
       }
       .project .links a:hover{ border-color:var(--accent); color:var(--accent); }
@@ -369,9 +413,128 @@
       .foot .foot-links{ display:flex; gap:6px; }
       .foot .foot-links a{
         color:var(--muted); text-decoration:none; font-weight:600;
-        padding:9px 12px; border-radius:9px; min-height:38px; display:inline-flex; align-items:center;
+        padding:9px 12px; border-radius:9px; min-height:44px; display:inline-flex; align-items:center;
       }
       .foot .foot-links a:hover{ color:var(--text); background:rgba(148,170,205,.08); }
+
+      /* ---------- Glow border buttons (every button on the page) ----------
+         Technique: a gradient ring drawn with a mask so only the border shows,
+         plus a blurred copy of the same ring behind it for the bloom/haze glow.
+         Resting state is a quiet ring; hover deepens the glow.
+         Covers the nav GitHub button, every .btn (hero + contact), and the
+         project card links. Placed late so it wins over the per-section
+         button colours above. */
+      .btn,
+      .nav-links a.nav-cta,
+      .project .links a,
+      .project .links a.solid{
+        position:relative;
+        isolation:isolate;
+        background:#0b1120;
+        color:var(--text);
+        border-color:transparent;
+        box-shadow:0 10px 26px -16px rgba(240,127,46,.5);
+        transition:transform .25s ease, background .25s ease, box-shadow .35s ease, color .25s ease, border-color .25s ease;
+      }
+      .btn::before,
+      .nav-links a.nav-cta::before,
+      .project .links a::before,
+      .btn::after,
+      .nav-links a.nav-cta::after,
+      .project .links a::after{
+        content:""; position:absolute; inset:0; border-radius:inherit; padding:1.5px;
+        background:linear-gradient(115deg,
+          rgba(240,127,46,.30) 0%, #ffb066 26%, #ffc233 44%,
+          #f07f2e 62%, rgba(240,127,46,.28) 84%, rgba(255,150,70,.55) 100%);
+        -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite:xor;
+                mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+                mask-composite:exclude;
+        pointer-events:none;
+      }
+      .btn::before,
+      .nav-links a.nav-cta::before,
+      .project .links a::before{
+        opacity:.75;
+        transition:opacity .3s ease;
+      }
+      .btn::after,
+      .nav-links a.nav-cta::after,
+      .project .links a::after{
+        z-index:-1;
+        filter:blur(7px);
+        opacity:.32;
+        transition:opacity .35s ease, filter .35s ease;
+      }
+      .btn:hover,
+      .nav-links a.nav-cta:hover,
+      .project .links a:hover,
+      .project .links a.solid:hover{
+        background:#101a2f;
+        color:var(--text);
+        transform:translateY(-2px);
+        box-shadow:0 0 26px rgba(240,127,46,.30), 0 16px 32px -14px rgba(0,0,0,.65);
+      }
+      .btn:hover::before,
+      .nav-links a.nav-cta:hover::before,
+      .project .links a:hover::before{ opacity:1; }
+      .btn:hover::after,
+      .nav-links a.nav-cta:hover::after,
+      .project .links a:hover::after{ opacity:.9; filter:blur(12px); }
+      .btn:focus-visible,
+      .nav-links a.nav-cta:focus-visible,
+      .project .links a:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+
+      /* ---------- Project filters ---------- */
+      .filters{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:30px; }
+      .filter-btn{
+        font-family:var(--font); font-weight:700; font-size:.92rem;
+        color:var(--muted); background:rgba(16,26,47,.5);
+        border:1px solid var(--line); border-radius:999px;
+        padding:10px 20px; min-height:44px; cursor:pointer;
+        transition:color .2s, background .2s, border-color .2s;
+      }
+      .filter-btn:hover{ color:var(--text); border-color:rgba(148,170,205,.45); }
+      .filter-btn.active{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+      .project.filtered-out{ display:none; }
+
+      /* ---------- Screenshot lightbox ---------- */
+      .lightbox{
+        position:fixed; inset:0; z-index:120;
+        background:rgba(5,8,15,.93);
+        display:grid; place-items:center; padding:24px;
+      }
+      .lightbox[hidden]{ display:none; }
+      .lightbox-inner{ margin:0; display:grid; gap:14px; justify-items:center; }
+      .lightbox-inner img{
+        max-width:min(1120px,94vw); max-height:82vh; width:auto; height:auto;
+        border-radius:14px; border:1px solid var(--line);
+        box-shadow:0 34px 70px -24px rgba(0,0,0,.75);
+      }
+      .lightbox-cap{ color:var(--muted); font-size:.92rem; text-align:center; max-width:60ch; }
+      .lightbox-close{
+        position:absolute; top:18px; right:18px;
+        width:48px; height:48px; border-radius:12px;
+        background:var(--surface-2); border:1px solid var(--line); color:var(--text);
+        display:grid; place-items:center; cursor:pointer;
+        transition:color .2s, border-color .2s;
+      }
+      .lightbox-close:hover{ color:var(--accent); border-color:var(--accent); }
+      .lightbox-close svg{ width:20px; height:20px; }
+      .lightbox-close:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+
+      /* ---------- Back to top ---------- */
+      .to-top{
+        position:fixed; right:20px; bottom:20px; z-index:80;
+        width:48px; height:48px; border-radius:14px;
+        background:var(--surface-2); border:1px solid var(--line); color:var(--text);
+        display:grid; place-items:center; cursor:pointer;
+        box-shadow:0 14px 30px -12px rgba(0,0,0,.6);
+        transition:color .2s, border-color .2s;
+      }
+      .to-top:hover{ color:var(--accent); border-color:var(--accent); }
+      .to-top svg{ width:20px; height:20px; }
+      .to-top:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
 
       /* ---------- Reveal ---------- */
       .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
@@ -379,8 +542,15 @@
       @media (prefers-reduced-motion: reduce){
         html{ scroll-behavior:auto; }
         .reveal{ opacity:1; transform:none; transition:none; }
+        .marquee-track{ animation:none; }
         .bar{ transition:none; }
         .project,.btn,.chip{ transition:none; }
+        .btn::before,.btn::after,
+        .nav-links a.nav-cta::before,.nav-links a.nav-cta::after,
+        .project .links a::before,.project .links a::after{ transition:none; }
+        .btn:hover,.nav-links a.nav-cta:hover,.project .links a:hover{ transform:none; }
+        .viz-body img,.to-top,.filter-btn{ transition:none; }
+        .project:hover .viz-body img{ transform:none; }
       }
 
       /* ---------- Responsive ---------- */
