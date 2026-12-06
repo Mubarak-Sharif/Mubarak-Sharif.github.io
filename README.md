@@ -46,7 +46,7 @@ Each project on the site shows the real dashboard screenshot from its own GitHub
 |:-:|:--------|:-----|:-------|:-----|
 | 1 | **Retail Sales Dashboard** | Power BI | Sales of $112.88M over 2022 to 2024, target beaten by $41.79M | [GitHub](https://github.com/Mubarak-Sharif/Retail-Dashboard) |
 | 2 | **365 Creative Inc. Excel Dashboard** | Excel | Sales of $54.49M and profit of $34.04M across 72,295 records | [GitHub](https://github.com/Mubarak-Sharif/365-creative-inc-excel-dashboard) |
-| 3 | **E-commerce Sales Dashboard** | Power BI | Online sales performance report | [GitHub](https://github.com/Mubarak-Sharif/Ecommerce-Sales-Dashboard) |
+| 3 | **E-commerce Sales Dashboard** | Power BI | Total sales 114K, 1,245 units sold and 11K profit, analysed by state, product category, payment mode and month | [GitHub](https://github.com/Mubarak-Sharif/Ecommerce-Sales-Dashboard) |
 | 4 | **BS Marble Karachi** | Web App | Live marketplace with 4 user roles and real time orders | [Live site](https://bsmarble.netlify.app) |
 | 5 | **365 Granny's Cafe** | Power BI | Meal-kit subscription analytics: Revenue $4.32M, 144.12K meal kits, 56.14K shipments | [GitHub](https://github.com/Mubarak-Sharif/365-Grannys-Cafe-Power-BI) |
 
