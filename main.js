@@ -1,3 +1,4 @@
+
       (function () {
         var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -135,6 +136,51 @@
             if (s) spyObs.observe(s);
           });
         }
+
+        /* Mobile menu: hamburger toggles the dropdown panel.
+           Closes on link tap, on a tap outside the header, on Escape,
+           and when the viewport grows past the mobile breakpoint. */
+        var menuBtn = document.getElementById("menu-btn");
+        var mobileMenu = document.getElementById("mobile-menu");
+        var siteHeader = document.querySelector("header");
+        var menuHideTimer = null;
+        function setMenu(open) {
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+          if (open) {
+            if (menuHideTimer) { clearTimeout(menuHideTimer); menuHideTimer = null; }
+            mobileMenu.hidden = false;
+            /* Force a reflow so the open transition runs from the closed state */
+            void mobileMenu.offsetHeight;
+            mobileMenu.classList.add("open");
+          } else {
+            mobileMenu.classList.remove("open");
+            if (!mobileMenu.hidden) {
+              menuHideTimer = setTimeout(function () {
+                mobileMenu.hidden = true;
+                menuHideTimer = null;
+              }, reduceMotion ? 0 : 280);
+            }
+          }
+        }
+        function menuIsOpen() { return mobileMenu.classList.contains("open"); }
+        menuBtn.addEventListener("click", function () { setMenu(!menuIsOpen()); });
+        mobileMenu.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () { setMenu(false); });
+        });
+        document.addEventListener("click", function (e) {
+          if (menuIsOpen() && !siteHeader.contains(e.target)) setMenu(false);
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && menuIsOpen()) {
+            setMenu(false);
+            menuBtn.focus();
+          }
+        });
+        var desktopQuery = window.matchMedia("(min-width: 621px)");
+        function onBreakpointChange(e) { if (e.matches) setMenu(false); }
+        if (desktopQuery.addEventListener) desktopQuery.addEventListener("change", onBreakpointChange);
+        else if (desktopQuery.addListener) desktopQuery.addListener(onBreakpointChange);
 
         /* Back to top */
         var toTop = document.getElementById("to-top");

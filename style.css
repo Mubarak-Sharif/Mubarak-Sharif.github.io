@@ -1,3 +1,4 @@
+
       :root{
         --bg:#0a0f1c;
         --bg-2:#0d1526;
@@ -88,6 +89,87 @@
         background:var(--text); color:#0a0f1c; margin-left:8px; gap:8px;
       }
       .nav-links a.nav-cta:hover{ background:var(--accent); color:var(--accent-ink); }
+
+      /* Mobile menu: hamburger button + dropdown panel.
+         Both stay hidden above 620px, where the inline nav links show. */
+      .menu-btn{
+        display:none;
+        position:relative; isolation:isolate;
+        width:44px; height:44px; flex:none; margin-left:8px;
+        border:1px solid transparent; border-radius:12px;
+        background:#0b1120; color:var(--text); cursor:pointer;
+        place-items:center;
+        box-shadow:0 10px 26px -16px rgba(240,127,46,.5);
+        transition:background .25s ease, box-shadow .35s ease;
+      }
+      .menu-btn::before,
+      .menu-btn::after{
+        content:""; position:absolute; inset:0; border-radius:inherit; padding:1.5px;
+        background:linear-gradient(115deg,
+          rgba(240,127,46,.30) 0%, #ffb066 26%, #ffc233 44%,
+          #f07f2e 62%, rgba(240,127,46,.28) 84%, rgba(255,150,70,.55) 100%);
+        -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite:xor;
+                mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+                mask-composite:exclude;
+        pointer-events:none;
+      }
+      .menu-btn::before{ opacity:.75; transition:opacity .3s ease; }
+      .menu-btn::after{ z-index:-1; filter:blur(7px); opacity:.32; transition:opacity .35s ease, filter .35s ease; }
+      .menu-btn:hover,
+      .menu-btn[aria-expanded="true"]{
+        background:#101a2f;
+        box-shadow:0 0 26px rgba(240,127,46,.30), 0 16px 32px -14px rgba(0,0,0,.65);
+      }
+      .menu-btn:hover::before,
+      .menu-btn[aria-expanded="true"]::before{ opacity:1; }
+      .menu-btn:hover::after,
+      .menu-btn[aria-expanded="true"]::after{ opacity:.9; filter:blur(12px); }
+      .menu-btn:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+      .menu-btn .bars-icon{ display:flex; flex-direction:column; gap:5px; }
+      .menu-btn .bars-icon span{
+        display:block; width:20px; height:2px; border-radius:2px;
+        background:var(--text);
+        transition:transform .28s cubic-bezier(.22,.8,.3,1), opacity .2s ease, background .2s ease;
+      }
+      .menu-btn[aria-expanded="true"] .bars-icon span{ background:var(--accent-bright); }
+      .menu-btn[aria-expanded="true"] .bars-icon span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+      .menu-btn[aria-expanded="true"] .bars-icon span:nth-child(2){ opacity:0; transform:scaleX(0); }
+      .menu-btn[aria-expanded="true"] .bars-icon span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+      .mobile-panel{
+        position:absolute; top:100%; left:0; right:0;
+        background:var(--bg-2);
+        border-bottom:1px solid var(--line);
+        box-shadow:0 28px 44px -20px rgba(0,0,0,.7);
+        opacity:0; visibility:hidden; transform:translateY(-8px);
+        pointer-events:none;
+        transition:opacity .26s ease, transform .26s cubic-bezier(.22,.8,.3,1), visibility 0s linear .26s;
+      }
+      .mobile-panel[hidden]{ display:none; }
+      .mobile-panel.open{
+        opacity:1; visibility:visible; transform:none; pointer-events:auto;
+        transition:opacity .26s ease, transform .26s cubic-bezier(.22,.8,.3,1);
+      }
+      .mobile-links{ display:flex; flex-direction:column; gap:4px; padding:12px 0 16px; }
+      .mobile-links a{
+        display:flex; align-items:center; justify-content:space-between; gap:12px;
+        min-height:52px; padding:12px 16px; border-radius:12px;
+        text-decoration:none; font-weight:600; font-size:1.02rem; color:var(--muted);
+        transition:color .2s, background .2s;
+      }
+      .mobile-links a svg{ width:16px; height:16px; stroke:var(--accent); opacity:.55; flex:none; }
+      .mobile-links a:hover,
+      .mobile-links a:active{ color:var(--text); background:rgba(240,127,46,.1); }
+      .mobile-links a:hover svg,
+      .mobile-links a:active svg{ opacity:1; }
+      .mobile-links a:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+      @media (min-width: 621px){
+        .mobile-panel{ display:none; }
+      }
+      @media (prefers-reduced-motion: reduce){
+        .menu-btn,.menu-btn::before,.menu-btn::after,.menu-btn .bars-icon span,
+        .mobile-panel,.mobile-panel.open,.mobile-links a{ transition:none; }
+      }
 
       /* ---------- Hero ---------- */
       .hero{
@@ -715,9 +797,17 @@
       }
       @media (max-width: 620px){
         .nav-links a:not(.nav-cta){ display:none; }
+        .menu-btn{ display:grid; margin-left:4px; }
+        /* Keep the brand name on one line beside GitHub + hamburger */
+        .nav{ gap:8px; }
+        .brand{ gap:9px; font-size:.96rem; white-space:nowrap; }
         .kpis{ grid-template-columns:1fr 1fr; }
         .kpi:last-child{ grid-column:1 / -1; }
         .hero{ padding:56px 0 64px; }
         .foot{ justify-content:center; text-align:center; }
+      }
+      @media (max-width: 350px){
+        /* Very narrow phones: keep the MS mark, drop the name text */
+        .brand > span:not(.mark){ display:none; }
       }
     
