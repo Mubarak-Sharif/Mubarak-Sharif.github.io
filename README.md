@@ -40,7 +40,7 @@ My work focuses on Power BI, Excel, SQL and Python, with dashboards built for sa
 
 ## Featured projects
 
-Each project on the site shows the real dashboard screenshot from its own GitHub repository. Projects can be filtered by All, Power BI, Excel and Web App, and any screenshot can be clicked to view it larger.
+Each project on the site shows the real dashboard screenshot from its own GitHub repository. Projects can be filtered by All, Power BI, Excel, Python and Web App, and any screenshot can be clicked to view it larger.
 
 | # | Project | Tool | Result | Link |
 |:-:|:--------|:-----|:-------|:-----|
@@ -49,6 +49,10 @@ Each project on the site shows the real dashboard screenshot from its own GitHub
 | 3 | **E-commerce Sales Dashboard** | Power BI | Total sales 114K, 1,245 units sold and 11K profit, analysed by state, product category, payment mode and month | [GitHub](https://github.com/Mubarak-Sharif/Ecommerce-Sales-Dashboard) |
 | 4 | **BS Marble Karachi** | Web App | Live marketplace with 4 user roles and real time orders | [Live site](https://bsmarble.netlify.app) |
 | 5 | **365 Granny's Cafe** | Power BI | Meal-kit subscription analytics: Revenue $4.32M, 144.12K meal kits, 56.14K shipments | [GitHub](https://github.com/Mubarak-Sharif/365-Grannys-Cafe-Power-BI) |
+| 6 | **Uber Drives 2016 EDA** | Python | EDA of 1,150 Uber trips covering 12,119.8 miles; December busiest month, Friday busiest day | [GitHub](https://github.com/Mubarak-Sharif/Uber-Drives-2016-EDA) |
+| 7 | **Haberman's Survival EDA** | Python | Practice EDA of 306 patients; 225 (73.5%) survived 5 years or longer | [GitHub](https://github.com/Mubarak-Sharif/Haberman-Survival-EDA) |
+| 8 | **Auto Sales Summary Report** | Python | Automated Excel sales summary from CSV; PKR 6,383,500 in sales with 3 Matplotlib charts | [GitHub](https://github.com/Mubarak-Sharif/Auto-Sales-Summary-Report) |
+| 9 | **Adventure Works Power BI Dashboard** | Power BI | Revenue of $24.91M and profit of $10.46M across 25,164 orders, 2020 to 2022 | [GitHub](https://github.com/Mubarak-Sharif/Adventure-Works-Power-BI-Dashboard) |
 
 ---
 
